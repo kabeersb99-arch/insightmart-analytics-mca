@@ -1,0 +1,5 @@
+# generated when the scripts are run
+_truth.csv
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
