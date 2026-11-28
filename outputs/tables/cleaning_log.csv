@@ -1,0 +1,16 @@
+Step,Issue found,Rows affected,Action taken
+1,Duplicate sessions (same session_id repeated),969,"Kept first copy, removed the rest"
+2,Inconsistent device labels (mobile / MOBILE / Mob / 'Desktop '),1780,"Trimmed spaces, fixed case, mapped to Mobile / Desktop / Tablet"
+2,Inconsistent region labels (NORTH / 'south '),2380,"Trimmed spaces, converted to proper case"
+2,Inconsistent channel labels (paid ads / Paid-Ads),287,Mapped to the 5 standard channel names
+3,Missing region,808,Labelled 'Unknown' (row kept so volumes stay correct)
+3,Missing device,565,Labelled 'Unknown' (row kept so volumes stay correct)
+3,Missing channel,404,Labelled 'Unknown' (row kept so volumes stay correct)
+4,Future-dated sessions (after 30-Sep-2026),25,Removed - date is impossible
+5,Response time in seconds instead of milliseconds (< 20),480,Multiplied by 1000 to convert to ms
+5,Zero / negative response time,242,Replaced with median of same device + region
+6,Invalid discount (below 0% or above 60%),12,Replaced with median discount of the same channel
+7,Invalid rating (outside 1-5),10,Set to blank (not guessed)
+8,Order placed but order value missing,29,Removed - revenue cannot be guessed
+8,"Extreme order value (> 30x category median, typing error)",6,Removed
+8,Large but genuine-looking bulk orders (5x-30x median),38,Kept and flagged; medians used to avoid distortion
